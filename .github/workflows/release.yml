@@ -1,0 +1,37 @@
+name: Release
+on:
+  push:
+    branches: [main]
+
+permissions: {} # nothing by default; each job asks for what it needs
+
+jobs:
+  release_please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # needed to get the OIDC token octo-sts checks
+    outputs:
+      # Read by the publish job, so it only runs when a release was cut
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      # Swap the OIDC token for a short-lived App token. Release PRs and tags
+      # made with GITHUB_TOKEN would not trigger other workflows (PR checks).
+      - uses: octo-sts/action@v1.1.1
+        id: octo-sts
+        with:
+          scope: TheMallards/hello-world-platform-app # repo that holds the trust policy
+          identity: release-please                    # matches release-please.sts.yaml
+
+      - uses: googleapis/release-please-action@v5.0.3
+        id: release
+        with:
+          token: ${{ steps.octo-sts.outputs.token }} # use the App token, not GITHUB_TOKEN
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # TODO(#39): publish job goes here once the registry is chosen. It should
+  # run only when needs.release_please.outputs.release_created == 'true' and
+  # tag the image with needs.release_please.outputs.version.
