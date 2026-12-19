@@ -34,3 +34,14 @@ curl localhost:8080/
 Build with `--platform linux/amd64`: the cluster's node pool only runs amd64, and Docker on Apple Silicon builds arm64 by default.
 
 The container runs as the non-root `node` user.
+
+## Releases
+
+Releases are made by [release-please](https://github.com/googleapis/release-please) from conventional commit PR titles (`feat:`, `fix:`, ...):
+
+1. Merging a `feat:` or `fix:` PR to `main` opens or updates a release PR (`chore(main): release X.Y.Z`) with the version bump and changelog.
+2. Merging the release PR creates the `vX.Y.Z` tag and a GitHub release.
+
+PR titles must be conventional commits; the PR Checks workflow enforces it and also builds the image (without pushing) so a broken Dockerfile fails before merge.
+
+release-please gets its token from [Octo-STS](https://github.com/octo-sts/app) (trust policy in `.github/chainguard/release-please.sts.yaml`) instead of `GITHUB_TOKEN`, so release PRs run the PR checks.
