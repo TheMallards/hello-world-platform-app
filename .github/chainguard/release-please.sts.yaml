@@ -1,0 +1,8 @@
+# Who is allowed to ask for this token: the release workflow on main
+issuer: https://token.actions.githubusercontent.com
+subject: repo:TheMallards@367125917/hello-world-platform-app@1502645746:ref:refs/heads/main
+
+# What the token can do (keep it minimal)
+permissions:
+  contents: write        # push the release branch and tags
+  pull_requests: write   # open and update the release PR, create labels
