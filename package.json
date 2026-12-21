@@ -1,6 +1,6 @@
 {
   "name": "hello-world-platform-app",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Hello World app for the Faithful Mallards platform",
   "type": "module",
